@@ -1,0 +1,134 @@
+# Isolated candidate for the black-road / white-boundary / red-shoulder table.
+# Keep config.yaml untouched until candidate validation and a Jetson export.
+camera:
+  width: 224
+  height: 224
+  capture_fps: 60
+
+models:
+  semantic: artifacts/track_real_obstacle_cutout_k80_best.pt
+  # Experimental obstacle-only refinement; road/divider/forbidden remain from
+  # the primary Official checkpoint above.
+  obstacle_semantic: artifacts/track_real_obstacle_small_k80_best.pt
+  imgsz: 224
+  obstacle_imgsz: 288
+  obstacle_refine_trigger_area: 35
+  device: "1"
+  lane_only: false
+  swap_track_color_classes: true
+  fallback_semantic: artifacts/track_real_domain_only_k80_best.pt
+  fallback_swap_track_color_classes: false
+  fallback_min_lane_confidence: 0.35
+  fallback_max_primary_obstacle_risk: 0.05
+
+semantic_classes:
+  background: 0
+  road: 1
+  divider: 2
+  forbidden: 3
+  obstacle: 4
+
+tracking:
+  target_mode: road
+  divider_is_boundary: true
+  lookahead_ratio: 0.62
+  corner_lookahead_ratio: 0.74
+  corner_heading_threshold: 0.18
+  bottom_ratio: 0.93
+  roi_top_ratio: 0.45
+  min_mask_pixels: 35
+  obstacle_min_area: 35
+  obstacle_confirm_frames: 2
+  obstacle_confirm_risk: 0.58
+  max_target_jump: 22
+  path_alpha: 0.60
+  path_beta: 0.10
+  path_prediction_time: 0.035
+  confidence_ema: 0.35
+  max_lost_frames: 3
+  vehicle_half_width: 13
+  far_vehicle_half_width: 5
+  obstacle_margin: 8
+  road_hint_min_ratio: 0.005
+  front_roi_top_ratio: 0.62
+  front_roi_left_ratio: 0.30
+  front_roi_right_ratio: 0.70
+
+control:
+  steering_gain: -0.65
+  steering_offset: 0.0
+  steering_left_scale: 1.00
+  steering_right_scale: 0.82
+  max_steering_left: 0.90
+  max_steering_right: 0.74
+  right_turn_anticipation_scale: 1.10
+  kp: 0.60
+  ki: 0.0
+  kd: 0.035
+  derivative_alpha: 0.20
+  heading_gain: 0.34
+  max_steering: 1.0
+  steering_rate: 1.60
+  steering_maneuver_rate: 2.20
+  max_steering_step: 0.08
+  maneuver_steering_step: 0.10
+  steering_target_alpha: 0.30
+  steering_direction_deadband: 0.08
+  steering_reversal_confirm_time: 0.06
+  steering_reversal_force: 0.60
+  throttle_gain: 1.0
+  throttle_min: 0.44
+  throttle_motion_min: 0.40
+  throttle_cruise: 1.00
+  throttle_max: 1.10
+  throttle_always_max: false
+  throttle_limit_min: 0.20
+  throttle_limit_max: 1.10
+  throttle_step_up: 0.045
+  throttle_step_down: 0.045
+  throttle_accel_rate: 0.60
+  throttle_brake_rate: 1.50
+  maneuver_throttle_step_up: 0.10
+  maneuver_throttle_step_down: 0.050
+  throttle_target_brake_alpha: 0.60
+  throttle_target_accel_alpha: 0.18
+  curve_slowdown: 0.58
+  curve_curve_load: 0.40
+  corner_curve_load: 0.62
+  curve_throttle: 0.70
+  corner_throttle: 0.64
+  curve_load_attack_alpha: 0.80
+  curve_load_release_alpha: 0.15
+  right_turn_throttle_scale: 0.75
+  straight_boost_start: 0.08
+  straight_boost_end: 0.22
+  low_confidence_slowdown: 0.58
+  confidence_full_speed: 0.75
+  lane_dropout_throttle_scale: 0.65
+  geometry_avoidance: true
+  emergency_obstacle_ratio: 1.0
+  obstacle_slow_ratio: 0.60
+  avoidance_speed_scale: 0.65
+  reverse_neutral_time: 0.10
+  reverse_time: 0.10
+  reverse_throttle: 0.35
+  recovery_steering: 0.65
+  recovery_throttle: 0.42
+  lane_reacquire_steering: 0.60
+  lane_reacquire_throttle: 0.40
+  avoid_retry_time: 0.0
+  avoid_hold_time: 0.0
+  white_correct_time: 0.0
+  white_side_correct_time: 0.0
+  white_recovery_cooldown: 0.0
+  white_front_reverse_threshold: 1.0
+  white_front_reverse_frames: 999
+  white_side_threshold: 1.0
+  white_side_margin: 0.0
+
+runtime:
+  log_dir: logs
+  log_every: 10
+  display_stride: 3
+  display: false
+  dry_run: true
