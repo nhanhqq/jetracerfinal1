@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 6
+names: ['green-light', 'left-turn-sign', 'prohibition-sign', 'red-light', 'right-turn-sign', 'straight-ahead-sign']
+
+roboflow:
+  workspace: daf2-zsuej
+  project: vietnam-traffic-signs-and-signal
+  version: dataset
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/daf2-zsuej/vietnam-traffic-signs-and-signal/dataset/dataset

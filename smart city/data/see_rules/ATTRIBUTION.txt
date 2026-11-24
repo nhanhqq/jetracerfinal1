@@ -1,0 +1,3 @@
+Additional traffic-sign examples: star092304/Traffic-sign-detection-VietNam
+https://huggingface.co/datasets/star092304/Traffic-sign-detection-VietNam
+License: CC BY 4.0. Cite and retain this attribution when redistributing.

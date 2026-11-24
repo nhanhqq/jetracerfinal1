@@ -20,3 +20,5 @@ class SmartCityScene:
     branches: BranchEstimate
     sign: SignEstimate
     traffic_light: Optional[TrafficLightEstimate] = None
+    stop_line_present: bool = False
+    stop_line_y: float = 0.0

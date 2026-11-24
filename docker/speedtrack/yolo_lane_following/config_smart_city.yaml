@@ -1,12 +1,14 @@
 # Separate from config.yaml: Smart City starts dry-run and cannot turn until
 # BEV homography is calibrated with tools/calibrate_bev.py.
-camera: {width: 224, height: 224, capture_fps: 60}
+camera: {width: 640, height: 480, capture_fps: 30}
 models:
-  semantic: artifacts/track_yolo26n_sem_nano_fp16.engine
+  # Portable trained weights; build a TensorRT engine locally per Jetson.
+  semantic: ../../../smart city/models/track_yolo26n_sem_best.pt
+  fallback_semantic: ../../../smart city/models/track_yolo26n_sem_best.pt
   imgsz: 224
   device: "0"
   lane_only: true
-semantic_classes: {background: 0, road: 1, divider: 2, forbidden: 3}
+semantic_classes: {background: 0, road: 1, divider: 2, forbidden: 3, obstacle: 4}
 tracking: {target_mode: road, lookahead_ratio: .62, bottom_ratio: .93, roi_top_ratio: .45, min_mask_pixels: 35, max_target_jump: 22, path_alpha: .60, path_beta: .10, path_prediction_time: .035, max_lost_frames: 3, road_hint_min_ratio: .005, front_roi_top_ratio: .62, front_roi_left_ratio: .30, front_roi_right_ratio: .70}
 control:
   steering_gain: -.65
@@ -36,13 +38,28 @@ control:
   corner_throttle: .20
   low_confidence_slowdown: .58
   confidence_full_speed: .75
+  obstacle_slow_ratio: .75
+  avoidance_speed_scale: .80
   throttle_limit_min: .0
   throttle_limit_max: .38
   lane_only: true
 smart_city:
+  stop_line_trigger_y: .78
   crosswalk: {roi_top: .45, roi_bottom: .95, min_bars: 4, confirm_frames: 3, history_frames: 5, approach_y: .55, decision_y: .70}
+  stop_line: {roi_top: .48, roi_bottom: .94, white_value: 165, white_saturation: 75, min_width_ratio: .42, max_height_ratio: .11, min_aspect: 6, confirm_frames: 2, history_frames: 5}
   traffic_light: {roi_top: .05, roi_bottom: .70, min_blob_ratio: .00002, max_blob_ratio: .008, max_blob_aspect: 2.2, score_min: .12, history_frames: 5, confirm_frames: 3}
-  signs: {model: null, imgsz: 320, roi_bottom: .65, infer_stride: 3, confidence: .55, vote_window: 7, vote_min: 4}
+  signs:
+    model: ../../../smart city/models/traffic_sign_yolo26n_see.pt
+    fallback_model: ../../../smart city/models/traffic_sign_yolo26n.pt
+    imgsz: 416
+    roi_bottom: .75
+    infer_stride: 3
+    confidence: .35
+    vote_window: 7
+    vote_min: 4
+    light_vote_window: 5
+    light_vote_min: 2
+    class_names: [green-light, left-turn-sign, prohibition-sign, red-light, right-turn-sign, straight-ahead-sign, stop-sign, pedestrian-sign, speed-limit-10, speed-limit-20, speed-limit-30, speed-limit-40, speed-limit-50, speed-limit-60, speed-limit-70, speed-limit-80, speed-limit-90, speed-limit-100, speed-limit-110, speed-limit-120]
   intersection:
     # null is intentionally fail-safe. Calibrate before any armed test.
     homography: null
@@ -51,6 +68,9 @@ smart_city:
     branch_min_score: .18
     preferred_order: [straight, right, left]
   speed: {cruise: .38, approach: .30, decision: .20, left: .24, right: .22, straight: .28, reacquire: .30}
+  # SEE speed signs map to safe tabletop throttle caps (not km/h conversions).
+  sign_speed_limits: {"10": .16, "20": .20, "30": .24, "40": .27, "50": .30, "60": .32, "70": .34, "80": .35, "90": .36, "100": .37, "110": .37, "120": .37, default: .30}
+  stop_sign_duration_s: 1.5
   exit: {lane_confidence: .55, lane_reacquire_frames: 5, crosswalk_clear_frames: 10}
   turn_steering: {left: -.55, right: .45, straight: 0.0}
   # Keep zero until a slow, physically supervised timed-turn calibration.

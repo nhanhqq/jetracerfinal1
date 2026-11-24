@@ -1,0 +1,169 @@
+{
+  "base_tabletop_dataset": "/home/nhanhq/jetracerfinal1/smart city/data/see_signs",
+  "base_tabletop_images": 600,
+  "additional_source": "https://huggingface.co/datasets/star092304/Traffic-sign-detection-VietNam",
+  "license": "CC BY 4.0",
+  "archive_sha256_or_xet": "Hugging Face Xet SHA256 1ff61602ba2f5ff744611831d1f202fbf723a7ee871739e9006994844d2a8b42",
+  "mapped_source_ids": {
+    "0": 2,
+    "52": 1,
+    "53": 4,
+    "54": 0,
+    "55": 3,
+    "64": 6,
+    "33": 7,
+    "47": 7,
+    "57": 8,
+    "61": 9,
+    "62": 10,
+    "2": 11,
+    "39": 12,
+    "12": 13,
+    "40": 14,
+    "41": 15,
+    "63": 16,
+    "58": 17,
+    "59": 18,
+    "60": 19
+  },
+  "classes": [
+    "green-light",
+    "left-turn-sign",
+    "prohibition-sign",
+    "red-light",
+    "right-turn-sign",
+    "straight-ahead-sign",
+    "stop-sign",
+    "pedestrian-sign",
+    "speed-limit-10",
+    "speed-limit-20",
+    "speed-limit-30",
+    "speed-limit-40",
+    "speed-limit-50",
+    "speed-limit-60",
+    "speed-limit-70",
+    "speed-limit-80",
+    "speed-limit-90",
+    "speed-limit-100",
+    "speed-limit-110",
+    "speed-limit-120"
+  ],
+  "max_images_per_class_per_split": {
+    "train": 80,
+    "val": 30
+  },
+  "additional_images_per_split": {
+    "train": 1215,
+    "val": 263
+  },
+  "instances_per_split": {
+    "train": {
+      "left-turn-sign": 193,
+      "right-turn-sign": 137,
+      "prohibition-sign": 297,
+      "straight-ahead-sign": 123,
+      "red-light": 230,
+      "green-light": 196,
+      "pedestrian-sign": 90,
+      "speed-limit-40": 80,
+      "speed-limit-60": 121,
+      "speed-limit-50": 84,
+      "speed-limit-80": 94,
+      "speed-limit-30": 80,
+      "speed-limit-20": 81,
+      "speed-limit-100": 80,
+      "speed-limit-120": 81,
+      "stop-sign": 80,
+      "speed-limit-10": 83,
+      "speed-limit-70": 80,
+      "speed-limit-90": 80,
+      "speed-limit-110": 76
+    },
+    "val": {
+      "prohibition-sign": 99,
+      "left-turn-sign": 48,
+      "straight-ahead-sign": 42,
+      "right-turn-sign": 31,
+      "green-light": 70,
+      "red-light": 77,
+      "pedestrian-sign": 31,
+      "speed-limit-40": 30,
+      "speed-limit-60": 50,
+      "speed-limit-50": 33,
+      "speed-limit-80": 30,
+      "speed-limit-20": 9,
+      "speed-limit-100": 16,
+      "speed-limit-120": 5,
+      "stop-sign": 10,
+      "speed-limit-10": 13,
+      "speed-limit-30": 11,
+      "speed-limit-70": 8,
+      "speed-limit-90": 9,
+      "speed-limit-110": 13
+    }
+  },
+  "source_instances_and_scanned_labels": {
+    "train": {
+      "green-light": 109,
+      "left-turn-sign": 50,
+      "prohibition-sign": 95,
+      "red-light": 115,
+      "right-turn-sign": 47,
+      "stop-sign": 80,
+      "pedestrian-sign": 90,
+      "speed-limit-10": 83,
+      "speed-limit-20": 81,
+      "speed-limit-30": 80,
+      "speed-limit-40": 80,
+      "speed-limit-50": 84,
+      "speed-limit-60": 121,
+      "speed-limit-70": 80,
+      "speed-limit-80": 94,
+      "speed-limit-90": 80,
+      "speed-limit-100": 80,
+      "speed-limit-110": 76,
+      "speed-limit-120": 81,
+      "scanned_label_files": 8125
+    },
+    "val": {
+      "green-light": 41,
+      "left-turn-sign": 9,
+      "prohibition-sign": 32,
+      "red-light": 37,
+      "right-turn-sign": 8,
+      "stop-sign": 10,
+      "pedestrian-sign": 31,
+      "speed-limit-10": 13,
+      "speed-limit-20": 13,
+      "speed-limit-30": 11,
+      "speed-limit-40": 30,
+      "speed-limit-50": 33,
+      "speed-limit-60": 50,
+      "speed-limit-70": 8,
+      "speed-limit-80": 30,
+      "speed-limit-90": 9,
+      "speed-limit-100": 16,
+      "speed-limit-110": 15,
+      "speed-limit-120": 5,
+      "scanned_label_files": 1016
+    }
+  },
+  "edge_boxes_clipped_for_rounding": {
+    "train": 25,
+    "val": 4
+  },
+  "malformed_source_rows": {
+    "train": {
+      "malformed_rows_skipped": 1,
+      "images_with_malformed_target_rows_skipped": 1
+    },
+    "val": {
+      "malformed_rows_skipped": 0,
+      "images_with_malformed_target_rows_skipped": 0
+    }
+  },
+  "domain_gap": "Additional samples are outdoor Vietnamese road imagery; tabletop validation remains separate and is not replaced.",
+  "duplicate_images_skipped_by_split": {
+    "val": 6
+  }
+}

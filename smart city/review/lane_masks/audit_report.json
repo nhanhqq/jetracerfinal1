@@ -1,0 +1,49 @@
+{
+  "source": "/home/nhanhq/jetracerfinal1/jetracer_official/yolo_lane_following/semantic_dataset",
+  "class_names": {
+    "0": "background",
+    "1": "road",
+    "2": "divider",
+    "3": "forbidden",
+    "4": "obstacle"
+  },
+  "splits": {
+    "train": {
+      "images": 1834,
+      "masks": 1834,
+      "paired": 1834,
+      "missing_masks": [],
+      "orphan_masks": [],
+      "mask_pixels_by_class": {
+        "background": 38046112,
+        "road": 37066064,
+        "divider": 3047841,
+        "forbidden": 12765507,
+        "obstacle": 1097260
+      },
+      "invalid_masks": [],
+      "dimension_mismatch": [],
+      "reviewed_images": 1834,
+      "invalid_masks_count": 0
+    },
+    "val": {
+      "images": 196,
+      "masks": 196,
+      "paired": 196,
+      "missing_masks": [],
+      "orphan_masks": [],
+      "mask_pixels_by_class": {
+        "background": 4191967,
+        "road": 4079898,
+        "divider": 414642,
+        "forbidden": 997740,
+        "obstacle": 150249
+      },
+      "invalid_masks": [],
+      "dimension_mismatch": [],
+      "reviewed_images": 196,
+      "invalid_masks_count": 0
+    }
+  },
+  "errors": []
+}

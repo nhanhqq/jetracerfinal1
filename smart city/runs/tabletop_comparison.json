@@ -1,0 +1,52 @@
+{
+  "tabletop_6class": {
+    "weights": "smart city/models/traffic_sign_yolo26n.pt",
+    "imgsz": 416,
+    "images": 117,
+    "precision": 0.9308652992940173,
+    "recall": 0.9181722760773212,
+    "map50": 0.9655231228853189,
+    "map50_95": 0.63782350448212,
+    "map_by_class": [
+      0.5423278068973739,
+      0.6935384563913258,
+      0.6882569941087031,
+      0.5010837416558412,
+      0.7118394966648597,
+      0.6898945311746167
+    ],
+    "tabletop_class_names": [
+      "green-light",
+      "left-turn-sign",
+      "prohibition-sign",
+      "red-light",
+      "right-turn-sign",
+      "straight-ahead-sign"
+    ]
+  },
+  "see_20class": {
+    "weights": "smart city/models/traffic_sign_yolo26n_see.pt",
+    "imgsz": 416,
+    "images": 117,
+    "precision": 0.9026454687983064,
+    "recall": 0.8908814345219277,
+    "map50": 0.9387921108287811,
+    "map50_95": 0.6520329465666024,
+    "map_by_class": [
+      0.531777879795643,
+      0.7059417354105118,
+      0.7218736489927047,
+      0.609472366635847,
+      0.6154025242862144,
+      0.7277295242786935
+    ],
+    "tabletop_class_names": [
+      "green-light",
+      "left-turn-sign",
+      "prohibition-sign",
+      "red-light",
+      "right-turn-sign",
+      "straight-ahead-sign"
+    ]
+  }
+}

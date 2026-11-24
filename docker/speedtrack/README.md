@@ -12,6 +12,17 @@ first model warmup. Keep the engine cache volume on that vehicle only.
 
 ## Start on a Jetson
 
+Build the image from the repository root with the canonical notebooks collected
+under `speedtrack/notebooks/`:
+
+```bash
+./docker/speedtrack/build-image.sh quangnhan2006/jetracer-yolo:speedtrack_local
+```
+
+The script stages the Docker directory and copies the canonical notebook folder
+into that temporary build context; there are no second notebook copies in
+`docker/speedtrack/`.
+
 ```bash
 docker pull quangnhan2006/jetracer-yolo:speedtrack_23112026
 

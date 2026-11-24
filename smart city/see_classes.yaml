@@ -1,0 +1,22 @@
+# YOLO classes in the full SEE training set. IDs 0-5 preserve the tabletop set.
+names:
+  0: green-light
+  1: left-turn-sign
+  2: prohibition sign
+  3: red-light
+  4: right-turn-sign
+  5: straight-ahead-sign
+  6: stop-sign
+  7: pedestrian-sign
+  8: speed-limit-10
+  9: speed-limit-20
+  10: speed-limit-30
+  11: speed-limit-40
+  12: speed-limit-50
+  13: speed-limit-60
+  14: speed-limit-70
+  15: speed-limit-80
+  16: speed-limit-90
+  17: speed-limit-100
+  18: speed-limit-110
+  19: speed-limit-120

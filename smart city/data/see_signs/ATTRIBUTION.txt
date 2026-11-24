@@ -1,0 +1,4 @@
+Dataset: Vietnam Traffic Signs and Signal (daf2-zsuej)
+Source mirror: https://www.kaggle.com/datasets/daf2pro/jetracer-smartcity
+Original project: https://universe.roboflow.com/daf2-zsuej/vietnam-traffic-signs-and-signal
+License stated by the source archive: CC BY 4.0

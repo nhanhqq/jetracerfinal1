@@ -1,0 +1,4 @@
+# Install inside a Python environment with PyTorch and torchvision already
+# provided by the matching NVIDIA JetPack/Framework container.
+ultralytics==8.4.216
+PyYAML>=6.0

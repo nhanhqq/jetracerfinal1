@@ -1,0 +1,10 @@
+path: smart city/data/see_signs
+train: train/images
+val: val/images
+names:
+  0: green-light
+  1: left-turn-sign
+  2: prohibition-sign
+  3: red-light
+  4: right-turn-sign
+  5: straight-ahead-sign

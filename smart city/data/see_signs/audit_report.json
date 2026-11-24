@@ -1,0 +1,53 @@
+{
+  "dataset": "/home/nhanhq/jetracerfinal1/smart city/data/see_signs",
+  "classes": {
+    "0": "green-light",
+    "1": "left-turn-sign",
+    "2": "prohibition-sign",
+    "3": "red-light",
+    "4": "right-turn-sign",
+    "5": "straight-ahead-sign"
+  },
+  "splits": {
+    "train": {
+      "image_dir": "/home/nhanhq/jetracerfinal1/smart city/data/see_signs/train/images",
+      "label_dir": "/home/nhanhq/jetracerfinal1/smart city/data/see_signs/train/labels",
+      "images": 483,
+      "label_files": 483,
+      "instances": {
+        "left-turn-sign": 143,
+        "right-turn-sign": 90,
+        "prohibition-sign": 202,
+        "straight-ahead-sign": 123,
+        "red-light": 115,
+        "green-light": 87
+      },
+      "empty_images": 150,
+      "errors": [],
+      "reviewed_images": 483,
+      "missing_labels": [],
+      "orphan_labels": []
+    },
+    "val": {
+      "image_dir": "/home/nhanhq/jetracerfinal1/smart city/data/see_signs/val/images",
+      "label_dir": "/home/nhanhq/jetracerfinal1/smart city/data/see_signs/val/labels",
+      "images": 117,
+      "label_files": 117,
+      "instances": {
+        "prohibition-sign": 67,
+        "left-turn-sign": 39,
+        "straight-ahead-sign": 42,
+        "right-turn-sign": 23,
+        "green-light": 29,
+        "red-light": 42
+      },
+      "empty_images": 18,
+      "errors": [],
+      "reviewed_images": 117,
+      "missing_labels": [],
+      "orphan_labels": []
+    }
+  },
+  "errors": [],
+  "sequence_group_leakage": []
+}

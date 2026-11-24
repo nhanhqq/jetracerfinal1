@@ -1,0 +1,18 @@
+{
+  "download_endpoint": "https://www.kaggle.com/api/v1/datasets/download/daf2pro/jetracer-smartcity",
+  "dataset_page": "https://www.kaggle.com/datasets/daf2pro/jetracer-smartcity",
+  "original_project": "https://universe.roboflow.com/daf2-zsuej/vietnam-traffic-signs-and-signal",
+  "archive_sha256": "802a3f67c7144fd4ee572933f237cb5362a707dc2294bafc5a51fbea5873bb7e",
+  "kaggle_api_license_metadata": "CC0: Public Domain",
+  "archive_readme_license": "CC BY 4.0",
+  "license_used_for_attribution": "CC BY 4.0",
+  "images": 600,
+  "classes": [
+    "green-light",
+    "left-turn-sign",
+    "prohibition-sign",
+    "red-light",
+    "right-turn-sign",
+    "straight-ahead-sign"
+  ]
+}

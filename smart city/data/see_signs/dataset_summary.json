@@ -1,0 +1,45 @@
+{
+  "source": "https://www.kaggle.com/datasets/daf2pro/jetracer-smartcity",
+  "license": "CC BY 4.0",
+  "license_source": "https://universe.roboflow.com/daf2-zsuej/vietnam-traffic-signs-and-signal",
+  "images": 600,
+  "capture_groups": 187,
+  "group_gap_ms": 3000,
+  "validation_target_fraction": 0.2,
+  "actual_validation_fraction": 0.195,
+  "images_per_split": {
+    "train": 483,
+    "val": 117
+  },
+  "empty_images_per_split": {
+    "train": 150,
+    "val": 18
+  },
+  "instances_per_split": {
+    "train": {
+      "green-light": 87,
+      "left-turn-sign": 143,
+      "prohibition-sign": 202,
+      "red-light": 115,
+      "right-turn-sign": 90,
+      "straight-ahead-sign": 123
+    },
+    "val": {
+      "green-light": 29,
+      "left-turn-sign": 39,
+      "prohibition-sign": 67,
+      "red-light": 42,
+      "right-turn-sign": 23,
+      "straight-ahead-sign": 42
+    }
+  },
+  "edge_boxes_clipped_for_rounding": 30,
+  "classes": [
+    "green-light",
+    "left-turn-sign",
+    "prohibition-sign",
+    "red-light",
+    "right-turn-sign",
+    "straight-ahead-sign"
+  ]
+}
